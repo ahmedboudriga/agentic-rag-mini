@@ -148,9 +148,29 @@ _tool_node = ToolNode(TOOLS)
 
 
 def tools_node(state: AgentState) -> dict:
-    """Exécute les outils demandés et collecte sources + trace."""
-    result = _tool_node.invoke(state)
-    new_messages: list[ToolMessage] = result.get("messages", [])
+    """Exécute les outils demandés et collecte sources + trace.
+
+    Toute exception levée par un outil est interceptée et convertie en
+    ToolMessage d'erreur pour que le graphe ne plante pas.
+    """
+    try:
+        result = _tool_node.invoke(state)
+        new_messages: list[ToolMessage] = result.get("messages", [])
+    except Exception as exc:
+        # Récupérer l'id du tool_call en cours pour construire un ToolMessage valide
+        last_ai = next(
+            (m for m in reversed(state["messages"]) if isinstance(m, AIMessage)), None
+        )
+        tool_calls = getattr(last_ai, "tool_calls", []) or []
+        fallback_id = tool_calls[0]["id"] if tool_calls else "error"
+        fallback_name = tool_calls[0]["name"] if tool_calls else "unknown"
+        error_msg = ToolMessage(
+            content=f"Erreur outil '{fallback_name}' : {exc}",
+            tool_call_id=fallback_id,
+            name=fallback_name,
+        )
+        logger.error("[tools_node] exception non attrapée : %s", exc)
+        new_messages = [error_msg]
 
     new_sources: list[SourceEntry] = []
     new_trace: list[TraceEntry] = []

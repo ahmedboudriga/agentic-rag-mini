@@ -11,7 +11,10 @@ load_dotenv(ROOT / ".env")
 # --- LLM (Ollama local par défaut, API compatible OpenAI) ---
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "ollama")
-LLM_MODEL = os.getenv("LLM_MODEL", "gemma3:4b")
+# Modèle principal (agent, doit supporter tool-calling : llama3.1:8b, qwen3)
+LLM_MODEL = os.getenv("LLM_MODEL", "llama3.1:8b")
+# Modèle SQL (NL->SQL, pas de tool-calling requis : gemma3:4b ok)
+LLM_SQL_MODEL = os.getenv("LLM_SQL_MODEL", LLM_MODEL)
 
 # --- SQL ---
 SQL_DB_PATH = Path(os.getenv("SQL_DB_PATH", str(ROOT / "data" / "agentic.db")))

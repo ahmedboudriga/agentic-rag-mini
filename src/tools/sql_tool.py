@@ -8,7 +8,7 @@ from sqlparse import parse as sql_parse
 from sqlparse.sql import Statement
 from sqlparse.tokens import DML, Keyword
 
-from _common import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL, SQL_DB_PATH
+from _common import LLM_API_KEY, LLM_BASE_URL, LLM_SQL_MODEL, SQL_DB_PATH
 
 SCHEMA_DESCRIPTION = """
 Tables de la base SQLite `agentic.db` (thématique : maintenance industrielle / prévention des risques INRS) :
@@ -41,7 +41,7 @@ SQL :"""
 
 def _llm():
     return ChatOpenAI(
-        model=LLM_MODEL,
+        model=LLM_SQL_MODEL,
         api_key=LLM_API_KEY,
         base_url=LLM_BASE_URL,
         temperature=0,

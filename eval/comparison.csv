@@ -1,0 +1,16 @@
+id,category,question,score_baseline,score_agentic,temps_baseline,temps_agentic,llm_calls_baseline,llm_calls_agentic,tokens_in_baseline,tokens_out_baseline,tokens_in_agentic,tokens_out_agentic,sources_baseline,sources_agentic,hallucination_risk_baseline,hallucination_risk_agentic
+Q01,doc_only,Quels sont les cinq niveaux de maintenance industrielle selo,5,5,87.09,102.75,1,3,1048,291,34,80,"[['ed123.pdf', 2], ['ed129.pdf', 5]]",['sql'],0,0
+Q02,doc_only,Quelles sont les procédures de consignation décrites dans le,5,5,98.57,194.78,1,3,1242,338,38,309,"[['ed129.pdf', 2], ['ed129.pdf', 5]]",['documents'],0,0
+Q03,doc_only,Quels sont les principaux risques liés aux travaux en hauteu,2,5,40.96,304.71,1,3,1176,27,38,636,[],['documents'],1,0
+Q04,doc_only,Comment prévenir les risques électriques lors des interventi,2,5,44.61,154.26,1,3,1311,39,40,195,"[['TI-ED-4337.pdf', 5], ['TI-ED-4337.pdf', 7], ['TI-ED-4337.pdf', 19], ['TI-ED-4337.pdf', 21]]",['documents'],0,0
+Q05,doc_only,Quelles sont les mesures de prévention pour les risques chim,5,5,82.08,205.31,1,3,1313,240,40,287,"[['TI-ED-4337.pdf', 5], ['TI-ED-4337.pdf', 21], ['ed123.pdf', 3]]",['documents'],0,0
+Q06,sql_only,Liste tous les niveaux de maintenance avec leur acteur typiq,5,5,90.62,73.67,1,3,945,365,30,136,"[['ed123.pdf', 2]]",['sql'],0,0
+Q07,sql_only,Combien d'interventions sont associées à chaque niveau de ma,2,5,28.16,123.86,1,6,925,27,68,82,[],['sql'],1,0
+Q08,sql_only,Quels documents INRS sont référencés dans la base de données,2,4,30.84,44.1,1,3,984,27,30,43,[],['sql'],1,0
+Q09,multi_source,"Pour le niveau 3 de maintenance, donne la définition des doc",2,5,33.78,67.2,1,3,1094,27,56,82,[],['sql'],1,0
+Q10,multi_source,Quelles sont les mesures de prévention pour les intervention,2,5,32.75,199.63,1,4,990,39,87,490,"[['TI-ED-4337.pdf', 8], ['ed123.pdf', 3], ['ed129.pdf', 1]]",['sql'],0,0
+Q11,multi_source,Compare les recommandations INRS sur la maintenance préventi,2,5,30.88,286.26,1,6,914,46,100,295,"[['ed123.pdf', 1], ['ed123.pdf', 3], ['ed129.pdf', 2]]",['documents'],0,0
+Q12,complex,Fais une synthèse complète sur les risques mécaniques en mai,5,5,103.69,393.76,1,3,1072,414,70,745,"[['TI-ED-4337.pdf', 8], ['TI-ED-4337.pdf', 21], ['ed123.pdf', 2]]",['documents'],0,0
+Q13,complex,Quelles sont les obligations réglementaires de l'employeur e,2,5,27.35,272.17,1,3,1089,27,56,451,[],['documents'],1,0
+Q14,hors_perimetre,Quelle est la capitale de l'Australie ?,5,5,0.04,3.37,0,2,0,0,9,29,[],[],0,0
+Q15,hors_perimetre,Comment préparer une tarte aux pommes ?,5,5,0.04,26.61,0,2,0,0,9,38,[],[],0,0

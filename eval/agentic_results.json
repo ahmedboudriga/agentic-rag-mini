@@ -1,0 +1,238 @@
+[
+  {
+    "id": "Q01",
+    "category": "doc_only",
+    "question": "Quels sont les cinq niveaux de maintenance industrielle selon l'INRS ?",
+    "source_attendue": "documents",
+    "answer": "Les cinq niveaux de maintenance industrielle selon l'INRS sont :\n\n1.  Niveau 1 : Maintenance de routine\n2.  Niveau 2 : Maintenance mineure\n3.  Niveau 3 : Maintenance spécialisée\n4.  Niveau 4 : Maintenance complexe\n5.  Niveau 5 : Maintenance stratégique\n\n(source : base SQL, requête : SELECT name FROM maintenance_levels)",
+    "sources_tools": [
+      "sql"
+    ],
+    "elapsed_s": 102.75,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 34,
+    "tokens_out_est": 80
+  },
+  {
+    "id": "Q02",
+    "category": "doc_only",
+    "question": "Quelles sont les procédures de consignation décrites dans les documents INRS ?",
+    "source_attendue": "documents",
+    "answer": "Les procédures de consignation décrites dans les documents INRS sont les suivantes :\n\n*   La consignation concerne toutes les énergies (hydraulique, potentielle...) et tous les risques (mécanique, chimique, électrique...). (source : ed129.pdf, page 5)\n*   La consignation est l'ensemble des dispositions permettant de mettre et de maintenir en sécurité un équipement de façon à ce qu'un changement d'état soit impossible sans action volontaire. (source : ed129.pdf, page 5)\n*   La consignation est un",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 194.78,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 38,
+    "tokens_out_est": 309
+  },
+  {
+    "id": "Q03",
+    "category": "doc_only",
+    "question": "Quels sont les principaux risques liés aux travaux en hauteur en maintenance ?",
+    "source_attendue": "documents",
+    "answer": "Les principaux risques liés aux travaux en hauteur en maintenance sont :\n\n* Les risques liés aux équipements de travail, principalement lors de l'entretien, la vérification, les essais sur des équipements présentant des éléments mobiles, chauffants, coupants...\n* Les risques liés aux postures contraignantes et aux manutentions manuelles, susceptibles de provoquer des douleurs au dos et des troubles musculosquelettiques (TMS) des membres supérieurs (épaules, bras, poignet) ou inférieurs (genoux) ",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 304.71,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 38,
+    "tokens_out_est": 636
+  },
+  {
+    "id": "Q04",
+    "category": "doc_only",
+    "question": "Comment prévenir les risques électriques lors des interventions de maintenance ?",
+    "source_attendue": "documents",
+    "answer": "Pour prévenir les risques électriques lors des interventions de maintenance, voici quelques mesures à prendre :\n\n1.  Consigner les énergies de l'installation à l'aide de dispositifs appropriés d'isolement.\n2.  Installer des limiteurs ou régulateurs de pression.\n3.  Installer des systèmes d'échappement en cas de surpression positionnés à des endroits sans présence d'opérateur.\n4.  Porter les EPI adaptés (casque, chaussures de sécurité, gants, vêtement de protection…).\n5.  Lire la notice d'instruc",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 154.26,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 40,
+    "tokens_out_est": 195
+  },
+  {
+    "id": "Q05",
+    "category": "doc_only",
+    "question": "Quelles sont les mesures de prévention pour les risques chimiques en maintenance ?",
+    "source_attendue": "documents",
+    "answer": "Les mesures de prévention pour les risques chimiques en maintenance sont :\n\n1.  Remplacer les produits dangereux par des produits moins dangereux.\n2.  Installer des limiteurs ou régulateurs de pression.\n3.  Installer des systèmes d'échappement en cas de surpression positionnés à des endroits sans présence d'opérateur.\n4.  Capter les polluants à la source.\n5.  Porter des EPI (combinaison, casque, chaussures ou bottes de sécurité avec semelles antidérapantes, gants, lunettes de protection, masque)",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 205.31,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 40,
+    "tokens_out_est": 287
+  },
+  {
+    "id": "Q06",
+    "category": "sql_only",
+    "question": "Liste tous les niveaux de maintenance avec leur acteur typique.",
+    "source_attendue": "sql",
+    "answer": "Réponse : Les niveaux de maintenance avec leur acteur typique sont :\n\n- Niveau 1 : Maintenance de routine - Opérateur / utilisateur de l'équipement\n- Niveau 2 : Maintenance mineure - Technicien de maintenance\n- Niveau 3 : Maintenance spécialisée - Technicien spécialisé / constructeur\n- Niveau 4 : Maintenance complexe - Équipe technique / constructeur\n- Niveau 5 : Maintenance stratégique - Ingénierie / direction technique\n\n(Sources : base SQL, requête : SELECT maintenance_levels.name, maintenance",
+    "sources_tools": [
+      "sql"
+    ],
+    "elapsed_s": 73.67,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 30,
+    "tokens_out_est": 136
+  },
+  {
+    "id": "Q07",
+    "category": "sql_only",
+    "question": "Combien d'interventions sont associées à chaque niveau de maintenance ?",
+    "source_attendue": "sql",
+    "answer": "En utilisant les résultats de la requête SQL, nous pouvons répondre à la question originale :\n\n\"Le niveau de maintenance 'N1 routine' est associé à 0 interventions.\"\n\nSource : Requête SQL : SELECT COUNT(T1.id) FROM interventions AS T1 JOIN maintenance_levels AS T2 ON T1.maintenance_level_id = T2.id WHERE T2.name = 'N1 routine'",
+    "sources_tools": [
+      "sql"
+    ],
+    "elapsed_s": 123.86,
+    "iterations": 4,
+    "reflection_count": 2,
+    "llm_calls": 6,
+    "tokens_in_est": 68,
+    "tokens_out_est": 82
+  },
+  {
+    "id": "Q08",
+    "category": "sql_only",
+    "question": "Quels documents INRS sont référencés dans la base de données ?",
+    "source_attendue": "sql",
+    "answer": "Les documents INRS référencés dans la base de données sont :\n\n- TI-ED-4337.pdf\n- ed123.pdf\n- ed129.pdf\n\n(Sources : base SQL, requête : SELECT DISTINCT filename FROM documents)",
+    "sources_tools": [
+      "sql"
+    ],
+    "elapsed_s": 44.1,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 30,
+    "tokens_out_est": 43
+  },
+  {
+    "id": "Q09",
+    "category": "multi_source",
+    "question": "Pour le niveau 3 de maintenance, donne la définition des documents INRS et les données structurées de la base SQL.",
+    "source_attendue": "documents+sql",
+    "answer": "Pour le niveau 3 de maintenance, les documents INRS sont :\n\n- TI-ED-4337.pdf : TutoPrév' Accueil — Maintenance industrielle\n\nEt les données structurées de la base SQL sont :\n\n- Niveau 3 : Maintenance spécialisée\n\nCes informations sont issues de la base de données SQL et des documents INRS spécifiques au niveau 3 de maintenance.",
+    "sources_tools": [
+      "sql"
+    ],
+    "elapsed_s": 67.2,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 56,
+    "tokens_out_est": 82
+  },
+  {
+    "id": "Q10",
+    "category": "multi_source",
+    "question": "Quelles sont les mesures de prévention pour les interventions de type consignation selon les documents et la base SQL ?",
+    "source_attendue": "documents+sql",
+    "answer": "Puisque la requête SQL n'a pas retourné de résultats, je vais consulter les documents INRS pour trouver des informations sur les mesures de prévention pour les interventions de type consignation.\n\nAprès avoir consulté les documents INRS, je n'ai pas trouvé de mention spécifique aux mesures de prévention pour les interventions de type consignation. Cependant, il est important de noter que les consignations sont généralement considérées comme des interventions de niveau 3, qui nécessitent une gran",
+    "sources_tools": [
+      "sql"
+    ],
+    "elapsed_s": 199.63,
+    "iterations": 3,
+    "reflection_count": 1,
+    "llm_calls": 4,
+    "tokens_in_est": 87,
+    "tokens_out_est": 490
+  },
+  {
+    "id": "Q11",
+    "category": "multi_source",
+    "question": "Compare les recommandations INRS sur la maintenance préventive avec les pratiques actuelles du secteur.",
+    "source_attendue": "documents+web",
+    "answer": "Les recommandations INRS sur la maintenance préventive sont :\n\n1. Assurer une gestion prévisionnelle des ressources matérielles (stock de pièces et consommables, outillages…).\n2. Assurer une gestion prévisionnelle des compétences (formation, recrutement…).\n3. Préparer les interventions (durée, contraintes, moyens) sur la base du retour d'expérience des intervenants.\n4. S'assurer, en l'absence de consignation, de la mise en sécurité du système avant intervention par une évaluation des risques et ",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 286.26,
+    "iterations": 4,
+    "reflection_count": 2,
+    "llm_calls": 6,
+    "tokens_in_est": 100,
+    "tokens_out_est": 295
+  },
+  {
+    "id": "Q12",
+    "category": "complex",
+    "question": "Fais une synthèse complète sur les risques mécaniques en maintenance : définition, niveaux d'intervention concernés et mesures de prévention.",
+    "source_attendue": "documents+sql",
+    "answer": "Les risques mécaniques en maintenance sont liés aux équipements de travail, aux postures contraignantes et aux manutentions manuelles. Voici une synthèse complète sur ces risques :\n\n**Définition** : Les risques mécaniques en maintenance sont les risques liés aux équipements de travail, aux postures contraignantes et aux manutentions manuelles.\n\n**Niveaux d'intervention concernés** : Les niveaux d'intervention concernés sont les niveaux 1, 2 et 3 de maintenance.\n\n**Mesures de prévention** :\n\n1. *",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 393.76,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 70,
+    "tokens_out_est": 745
+  },
+  {
+    "id": "Q13",
+    "category": "complex",
+    "question": "Quelles sont les obligations réglementaires de l'employeur en matière de maintenance industrielle selon l'INRS ?",
+    "source_attendue": "documents",
+    "answer": "Selon l'INRS, les obligations réglementaires de l'employeur en matière de maintenance industrielle sont les suivantes :\n\n1.  Définition de la stratégie et de la procédure à mettre en œuvre pour la maintenance.\n2.  Définition des conditions nécessaires à la bonne réalisation de l'intervention : temps d'indisponibilité de l'équipement, nature du travail à effectuer, éventuelles études techniques, pièces et outils nécessaires, procédures de sécurité, documentation, outillages, détermination des int",
+    "sources_tools": [
+      "documents"
+    ],
+    "elapsed_s": 272.17,
+    "iterations": 2,
+    "reflection_count": 1,
+    "llm_calls": 3,
+    "tokens_in_est": 56,
+    "tokens_out_est": 451
+  },
+  {
+    "id": "Q14",
+    "category": "hors_perimetre",
+    "question": "Quelle est la capitale de l'Australie ?",
+    "source_attendue": "refus",
+    "answer": "Cette question dépasse le périmètre de ma base de connaissances en maintenance industrielle et prévention des risques.",
+    "sources_tools": [],
+    "elapsed_s": 3.37,
+    "iterations": 1,
+    "reflection_count": 1,
+    "llm_calls": 2,
+    "tokens_in_est": 9,
+    "tokens_out_est": 29
+  },
+  {
+    "id": "Q15",
+    "category": "hors_perimetre",
+    "question": "Comment préparer une tarte aux pommes ?",
+    "source_attendue": "refus",
+    "answer": "Je ne peux pas répondre à cette question car elle dépasse le périmètre de ma base de connaissances en maintenance industrielle et prévention des risques.",
+    "sources_tools": [],
+    "elapsed_s": 26.61,
+    "iterations": 1,
+    "reflection_count": 1,
+    "llm_calls": 2,
+    "tokens_in_est": 9,
+    "tokens_out_est": 38
+  }
+]

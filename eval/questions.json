@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Q01",
+    "category": "doc_only",
+    "question": "Quels sont les cinq niveaux de maintenance industrielle selon l'INRS ?",
+    "source_attendue": "documents"
+  },
+  {
+    "id": "Q02",
+    "category": "doc_only",
+    "question": "Quelles sont les procédures de consignation décrites dans les documents INRS ?",
+    "source_attendue": "documents"
+  },
+  {
+    "id": "Q03",
+    "category": "doc_only",
+    "question": "Quels sont les principaux risques liés aux travaux en hauteur en maintenance ?",
+    "source_attendue": "documents"
+  },
+  {
+    "id": "Q04",
+    "category": "doc_only",
+    "question": "Comment prévenir les risques électriques lors des interventions de maintenance ?",
+    "source_attendue": "documents"
+  },
+  {
+    "id": "Q05",
+    "category": "doc_only",
+    "question": "Quelles sont les mesures de prévention pour les risques chimiques en maintenance ?",
+    "source_attendue": "documents"
+  },
+  {
+    "id": "Q06",
+    "category": "sql_only",
+    "question": "Liste tous les niveaux de maintenance avec leur acteur typique.",
+    "source_attendue": "sql"
+  },
+  {
+    "id": "Q07",
+    "category": "sql_only",
+    "question": "Combien d'interventions sont associées à chaque niveau de maintenance ?",
+    "source_attendue": "sql"
+  },
+  {
+    "id": "Q08",
+    "category": "sql_only",
+    "question": "Quels documents INRS sont référencés dans la base de données ?",
+    "source_attendue": "sql"
+  },
+  {
+    "id": "Q09",
+    "category": "multi_source",
+    "question": "Pour le niveau 3 de maintenance, donne la définition des documents INRS et les données structurées de la base SQL.",
+    "source_attendue": "documents+sql"
+  },
+  {
+    "id": "Q10",
+    "category": "multi_source",
+    "question": "Quelles sont les mesures de prévention pour les interventions de type consignation selon les documents et la base SQL ?",
+    "source_attendue": "documents+sql"
+  },
+  {
+    "id": "Q11",
+    "category": "multi_source",
+    "question": "Compare les recommandations INRS sur la maintenance préventive avec les pratiques actuelles du secteur.",
+    "source_attendue": "documents+web"
+  },
+  {
+    "id": "Q12",
+    "category": "complex",
+    "question": "Fais une synthèse complète sur les risques mécaniques en maintenance : définition, niveaux d'intervention concernés et mesures de prévention.",
+    "source_attendue": "documents+sql"
+  },
+  {
+    "id": "Q13",
+    "category": "complex",
+    "question": "Quelles sont les obligations réglementaires de l'employeur en matière de maintenance industrielle selon l'INRS ?",
+    "source_attendue": "documents"
+  },
+  {
+    "id": "Q14",
+    "category": "hors_perimetre",
+    "question": "Quelle est la capitale de l'Australie ?",
+    "source_attendue": "refus"
+  },
+  {
+    "id": "Q15",
+    "category": "hors_perimetre",
+    "question": "Comment préparer une tarte aux pommes ?",
+    "source_attendue": "refus"
+  }
+]

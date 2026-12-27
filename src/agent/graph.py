@@ -25,6 +25,20 @@ from doc_tool import search_documents
 from sql_tool import query_sql
 from web_tool import search_web
 
+# Mots-clés de domaines clairement hors périmètre — court-circuit avant appel LLM
+_HORS_PERIMETRE_KEYWORDS = [
+    "pytorch", "tensorflow", "keras", "réseau de neurones", "neural network",
+    "machine learning", "deep learning", "programmation python", "javascript",
+    "recette", "cuisine", "ingrédient", "capitale de", "géographie", "football",
+    "sport", "musique", "cinéma", "météo", "bourse", "cryptomonnaie",
+]
+
+def _detect_hors_perimetre(question: str) -> bool:
+    """Détecte rapidement les questions clairement hors périmètre sans appeler le LLM."""
+    q = question.lower()
+    return any(kw in q for kw in _HORS_PERIMETRE_KEYWORDS)
+
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -112,6 +126,21 @@ def agent_node(state: AgentState) -> dict:
     """Appelle le LLM avec les outils liés. Incrémente le compteur d'itérations."""
     messages = state["messages"]
     iterations = state.get("iterations", 0) + 1
+
+    # Court-circuit programmatique : refus immédiat si question clairement hors périmètre
+    question = _first_human(messages)
+    if iterations == 1 and _detect_hors_perimetre(question):
+        refus = AIMessage(content=(
+            "Cette question dépasse le périmètre de ma base de connaissances "
+            "en maintenance industrielle et prévention des risques."
+        ))
+        return {
+            "messages": [refus],
+            "iterations": iterations,
+            "trace": [TraceEntry(step=iterations, node="agent", tool_name="",
+                                 tool_args={}, observation="refus hors-périmètre (détection rapide)",
+                                 timestamp=_now())],
+        }
 
     # Injecter le system prompt si absent
     if not any(isinstance(m, SystemMessage) for m in messages):

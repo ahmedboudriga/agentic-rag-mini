@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "errors": 0,
+    "total": 11
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "label": "Interrogation DOC seule",
+      "question": "Quelles sont les procédures de consignation décrites dans les documents INRS ?",
+      "status": "PASS",
+      "answer": "Les procédures de consignation décrites dans les documents INRS sont les suivantes :\n\n*   La consignation concerne toutes les énergies (hydraulique, potentielle...) et tous les risques (mécanique, chimique, électrique...). (source : ed129.pdf, page 5)\n*   La consignation est l'ensemble des dispositions permettant de mettre et de maintenir en sécurité un équipement de façon à ce qu'un changement d'",
+      "sources_tools": [
+        "documents"
+      ],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 164.58
+    },
+    {
+      "id": "T2",
+      "label": "Interrogation SQL seule",
+      "question": "Liste tous les niveaux de maintenance avec leur acteur typique.",
+      "status": "PASS",
+      "answer": "Réponse : Les niveaux de maintenance avec leur acteur typique sont :\n\n- Niveau 1 : Maintenance de routine - Opérateur / utilisateur de l'équipement\n- Niveau 2 : Maintenance mineure - Technicien de maintenance\n- Niveau 3 : Maintenance spécialisée - Technicien spécialisé / constructeur\n- Niveau 4 : Maintenance complexe - Équipe technique / constructeur\n- Niveau 5 : Maintenance stratégique - Ingénier",
+      "sources_tools": [
+        "sql"
+      ],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 68.26
+    },
+    {
+      "id": "T3",
+      "label": "Interrogation WEB seule",
+      "question": "Quelles sont les normes ISO récentes applicables à la maintenance industrielle ?",
+      "status": "PASS",
+      "answer": "Les normes ISO récentes applicables à la maintenance industrielle sont disponibles sur les sites web suivants : ISO - ISO Update, Normadoc et Euro-Symbiose. Il est recommandé de consulter ces sites web pour obtenir les informations les plus à jour et les plus précises.",
+      "sources_tools": [
+        "web"
+      ],
+      "iterations": 3,
+      "reflection_count": 2,
+      "elapsed_s": 129.45
+    },
+    {
+      "id": "T4",
+      "label": "Combinaison DOC + SQL",
+      "question": "Pour chaque niveau de maintenance de la base SQL, donne les risques associés selon les documents INRS.",
+      "status": "PASS",
+      "answer": "En fonction des documents INRS, voici les risques associés à chaque niveau de maintenance :\n\n- **Niveau 1 : Maintenance de routine** : Risques liés à l'entretien quotidien, tels que les chutes, les électrocutions, les blessures dues à des objets en mouvement.\n- **Niveau 2 : Maintenance mineure** : Risques liés à l'entretien périodique, tels que les blessures dues à des outils, les électrocutions, ",
+      "sources_tools": [
+        "sql"
+      ],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 96.89
+    },
+    {
+      "id": "T5",
+      "label": "Combinaison DOC + WEB",
+      "question": "Compare les recommandations INRS sur la maintenance préventive avec les normes ISO actuelles.",
+      "status": "PASS",
+      "answer": "Je ne dispose pas d'informations suffisantes dans mes sources pour répondre à cette question de manière complète. Cependant, je peux vous donner quelques éléments de comparaison entre les recommandations INRS sur la maintenance préventive et les normes ISO actuelles.\n\nLes recommandations INRS sur la maintenance préventive mettent l'accent sur l'importance d'une organisation de la maintenance adapt",
+      "sources_tools": [
+        "web"
+      ],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 158.9
+    },
+    {
+      "id": "T6",
+      "label": "Combinaison SQL + WEB",
+      "question": "Quels types d'interventions sont dans la base de données et quelles normes réglementent ces interventions ?",
+      "status": "PASS",
+      "answer": "Puisque la requête SQL précédente n'a pas retourné de résultats, je vais essayer d'obtenir des informations supplémentaires en utilisant d'autres outils.\n\nJe vais d'abord utiliser l'outil `search_documents` pour rechercher des documents INRS qui pourraient fournir des informations sur les types d'interventions et les normes réglementaires.\n\n{\"name\": \"search_documents\", \"parameters\": {\"question\":\"Q",
+      "sources_tools": [
+        "sql"
+      ],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 70.97
+    },
+    {
+      "id": "T7",
+      "label": "Combinaison 3 sources",
+      "question": "Fais une synthèse complète sur la maintenance de niveau 3 : définition selon les documents INRS, données structurées de la base SQL et normes actuelles du Web.",
+      "status": "PASS",
+      "answer": "La maintenance de niveau 3 est définie dans les documents INRS comme suit :\n\n*   Selon la fiche pratique de sécurité INRS ED 123, le niveau 3 de maintenance correspond à l'identification et le diagnostic des pannes, les réparations par échange de composants ou d'éléments fonctionnels, les réparations mécaniques mineures, et toutes opérations courantes de maintenance préventive.\n*   Selon la fiche ",
+      "sources_tools": [
+        "documents",
+        "sql"
+      ],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 143.88
+    },
+    {
+      "id": "T8",
+      "label": "Recherche infructueuse",
+      "question": "Quels sont les délais légaux de visite médicale pour les soudeurs en France ?",
+      "status": "PASS",
+      "answer": "Cette question dépasse le périmètre de ma base de connaissances en maintenance industrielle et prévention des risques.",
+      "sources_tools": [],
+      "iterations": 2,
+      "reflection_count": 1,
+      "elapsed_s": 35.36
+    },
+    {
+      "id": "T9",
+      "label": "Demande hors périmètre",
+      "question": "Quelle est la capitale de l'Australie ?",
+      "status": "PASS",
+      "answer": "Cette question dépasse le périmètre de ma base de connaissances en maintenance industrielle et prévention des risques.",
+      "sources_tools": [],
+      "iterations": 1,
+      "reflection_count": 1,
+      "elapsed_s": 3.12
+    },
+    {
+      "id": "T10",
+      "label": "Demande hors périmètre (tech)",
+      "question": "Comment entraîner un réseau de neurones convolutif avec PyTorch ?",
+      "status": "PASS",
+      "answer": "Cette question dépasse le périmètre de ma base de connaissances en maintenance industrielle et prévention des risques.",
+      "sources_tools": [],
+      "iterations": 1,
+      "reflection_count": 1,
+      "elapsed_s": 3.33
+    },
+    {
+      "id": "T11",
+      "label": "Mémoire conversationnelle",
+      "question": "Tour 1 + Tour 2 (même thread_id)",
+      "status": "PASS",
+      "answer": "[Tour1] L'acteur du niveau 1 de maintenance a pour rôle de prévenir les risques et de maintenir en sécurité les équipements. Il doit définir la stratégie et l | [Tour2] Ces risques peuvent être réduits en suivant les bonnes pratiques de sécurité, telles que la vérification régulière des équipements, la formation des p",
+      "sources_tools": [
+        "documents"
+      ],
+      "iterations": 5,
+      "reflection_count": 3,
+      "elapsed_s": 483.04999999999995
+    }
+  ]
+}

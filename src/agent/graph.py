@@ -157,7 +157,6 @@ def tools_node(state: AgentState) -> dict:
         result = _tool_node.invoke(state)
         new_messages: list[ToolMessage] = result.get("messages", [])
     except Exception as exc:
-        # Récupérer l'id du tool_call en cours pour construire un ToolMessage valide
         last_ai = next(
             (m for m in reversed(state["messages"]) if isinstance(m, AIMessage)), None
         )
@@ -303,6 +302,12 @@ def finalize_node(state: AgentState) -> dict:
 
     if not final_answer:
         final_answer = "Je ne dispose pas d'informations suffisantes pour répondre à cette question."
+
+    # Nettoyer les marqueurs internes qui auraient filtré
+    import re as _re
+    final_answer = _re.sub(r"__REFLECTION_VERDICT__:\w+\.?\s*", "", final_answer).strip()
+    if final_answer.lower().startswith("réponse finale :"):
+        final_answer = final_answer[len("réponse finale :"):].strip()
 
     trace_entry = TraceEntry(
         step=state.get("iterations", 0),
